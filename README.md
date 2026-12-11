@@ -57,3 +57,9 @@ Eight tests cover IPv4 ranges, /31-/32 behavior, IPv6 /126-/127-/128 behavior, s
 ## Publish
 
 With GitHub CLI signed in, `bash publish.sh` creates public repository `cuzzaintit321/subnet-planner`, sets its description, commits files, and pushes. It stops if the local checkout or remote already exists; review partial results before retrying. No software license has been chosen on your behalf.
+
+## Commercial Licensing
+
+Original proprietary material is reserved to Jason Paul Edwards. Commercial use, redistribution, resale and white-label licensing require prior written authorization and agreed licensing fees, except where existing licenses, applicable law or GitHub terms permit otherwise. Third-party materials retain their respective licenses.
+
+For pricing and licensing inquiries, visit [jasonpauledwards.com](https://jasonpauledwards.com/). See [LICENSE](LICENSE) for applicable terms.
