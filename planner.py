@@ -2,8 +2,10 @@
 import argparse
 import ipaddress
 import json
+import tempfile
 from pathlib import Path
 import sys
+import os
 
 
 def describe(cidr):
@@ -52,15 +54,23 @@ def overlaps(cidrs):
 
 
 def write_new(path, data):
-    import os
-    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    # Publish only complete reports, without replacing existing files.
+    destination = Path(path)
+    descriptor, temporary = tempfile.mkstemp(dir=destination.parent)
     try:
         with os.fdopen(descriptor, 'w') as stream:
             json.dump(data, stream, indent=2)
             stream.write('\n')
-    except BaseException:
-        Path(path).unlink(missing_ok=True)
-        raise
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.link(temporary, destination)
+        directory_fd = os.open(destination.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory_fd)
+        finally:
+            os.close(directory_fd)
+    finally:
+        os.unlink(temporary)
 
 
 def main():
