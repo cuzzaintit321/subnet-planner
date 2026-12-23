@@ -1,8 +1,20 @@
 # Subnet Planner
 
+[![Automated checks](https://github.com/cuzzaintit321/subnet-planner/actions/workflows/checks.yml/badge.svg)](https://github.com/cuzzaintit321/subnet-planner/actions/workflows/checks.yml)
+
 ![subnet-planner project banner](docs/project-banner.webp)
 
 A dependency-free **Python** CLI for offline IPv4/IPv6 subnet inspection, splitting, and address-space overlap checks. 
+## Engineering overview
+
+An offline address-space planning tool built on Python's standard-library IP address semantics. It computes canonical ranges and overlap evidence without enumerating large IPv6 networks or probing actual hosts, making it useful for pre-deployment network planning.
+
+**Source map**
+
+- [`planner.py`](planner.py) — CIDR calculations and CLI.
+- [`tests`](tests) — IPv4/IPv6 boundary cases.
+- [`docs`](docs) — Project documentation.
+
 ## Run
 
 Requires Python 3.11+. No pip installation, network access, or root privileges are required.
