@@ -77,6 +77,30 @@ All commands write strict RFC 8259 JSON (`allow_nan=False`) to `stdout`. Passing
 - **1:** Overlap detected; JSON output and `--output` report are still produced.
 - **2:** Invalid arguments/CIDR, prefix or count bounds exceeded, or output write failure (`stderr` prints a single-line sanitized `Subnet Planner:` message without tracebacks).
 
+### Handling overlap results in scripts
+
+Exit code `1` is a valid finding, not a command failure: the JSON report is still written. Handle it separately from exit code `2` so automation can inspect conflict details without treating them as malformed input or an output error:
+
+```bash
+report_dir=$(mktemp -d)
+trap 'rm -rf "$report_dir"' EXIT
+report="$report_dir/overlap.json"
+
+if python3 planner.py overlap 10.0.0.0/8 10.1.0.0/16 --output "$report" >/dev/null; then
+  status=0
+else
+  status=$?
+fi
+
+case "$status" in
+  0) echo "No overlaps" ;;
+  1) echo "Overlap detected; inspect $report" ;;
+  *) echo "Subnet Planner failed with exit code $status" >&2; exit "$status" ;;
+esac
+```
+
+`--output` creates a private report file and refuses to overwrite an existing path. The temporary directory keeps this example's report isolated and is removed when the script exits.
+
 ## Architecture
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data-flow diagram, module design, atomic write sequence, and JSON schemas.
